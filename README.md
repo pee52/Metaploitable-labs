@@ -1,21 +1,17 @@
 # Metasploitable 2 Lab Portfolio
 
-Personal cybersecurity lab notes and assessment reports from a controlled Metasploitable 2 environment. The portfolio covers security fundamentals, impact assessment, reporting, and system hardening.
+I used Kali Linux and a Metasploitable 2 VM on an isolated network. These are my notes from the labs, plus two reports on what the findings meant and what I’d fix first.
 
-## Selected reports
+## Start here
 
-- [Lab 10: Final assessment and defensive strategy](./Lab%2010%20%E2%80%93%20Final%20Assessment%2C%20Defensive%20Strategy%20%26%20Executive%20Summary/README.md#defensive-strategy--recommendations) — consolidates findings from earlier labs and groups recommendations into immediate, short-term, and long-term actions.
-- [Lab 08: Reporting and system hardening](./Lab%2008%20%E2%80%93%20Reporting%20%26%20System%20Hardening/README.md#mitigation--hardening-recommendations) — documents root causes, business impact, and hardening recommendations.
+- [Lab 10: Final assessment and defensive strategy](./Lab%2010%20%E2%80%93%20Final%20Assessment%2C%20Defensive%20Strategy%20%26%20Executive%20Summary/README.md#defensive-strategy--recommendations): I pulled the findings together and split the fixes into what to do now and what can wait.
+- [Lab 08: Reporting and system hardening](./Lab%2008%20%E2%80%93%20Reporting%20%26%20System%20Hardening/README.md#mitigation--hardening-recommendations): I looked at why the issues mattered and how to fix them.
 
-## Example finding: Unnecessary privileged permissions
+## One finding from the lab: unnecessary SUID permissions
 
-**Observation.** The lab assessment identified nonessential Linux programs with the set-user-ID (SUID) permission. SUID can be legitimate; the finding is about permissions that are not required, not the presence of SUID itself.
+[Lab 08 records the permission issue](./Lab%2008%20%E2%80%93%20Reporting%20%26%20System%20Hardening/README.md#findings-overview). Some Linux programs had SUID permissions they didn’t need. The overall lab assessment reached root, but that doesn’t show that each of those programs could get there on its own.
 
-**Evidence and impact.** [Lab 08 records the permission issue](./Lab%2008%20%E2%80%93%20Reporting%20%26%20System%20Hardening/README.md#findings-overview). Lab 10 records root-level access as the outcome of the overall assessment. That outcome establishes the impact within the lab; it does not mean every flagged program independently grants root access.
-
-**Remediation priority.** Address this early: unnecessary privileged execution can turn a local account issue into a host-wide compromise. Review the flagged files against an approved baseline and remove elevated permissions only where they are not needed. Keep and document legitimate exceptions.
-
-**Proposed verification (not run).** Compare privileged file permissions before and after remediation. Confirm the unnecessary entries are gone and that expected workflows still work for a standard account.
+I’d review those permissions early. Unnecessary elevated access can make a local account problem affect the whole machine. I’d check which programs actually need SUID, remove it where it isn’t needed, and test that a standard user can still do their normal work. That’s the follow-up I’d run; I haven’t verified a fix.
 
 ## Lab environment
 
@@ -23,7 +19,7 @@ Personal cybersecurity lab notes and assessment reports from a controlled Metasp
 - Lab VM: Metasploitable 2
 - Network: host-only / internal lab network
 
-These are personal learning exercises conducted in a controlled lab, not assessments of production systems.
+I didn’t test any production systems.
 
 ## Lab index
 
